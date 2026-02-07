@@ -4,12 +4,14 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AppShell } from "@/components/AppShell";
+import { DoctorShell } from "@/components/DoctorShell";
 import PatientDashboard from "./pages/PatientDashboard";
 import EmergencyScreen from "./pages/EmergencyScreen";
 import OPDBooking from "./pages/OPDBooking";
 import MedicineReminder from "./pages/MedicineReminder";
 import HealthRecords from "./pages/HealthRecords";
 import LoginScreen from "./pages/LoginScreen";
+import DoctorModule from "./pages/DoctorModule";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +30,9 @@ const App = () => (
             <Route path="/opd" element={<OPDBooking />} />
             <Route path="/medicine" element={<MedicineReminder />} />
             <Route path="/records" element={<HealthRecords />} />
+          </Route>
+          <Route element={<DoctorShell />}>
+            <Route path="/doctor" element={<DoctorModule />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>

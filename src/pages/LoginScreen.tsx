@@ -39,7 +39,11 @@ const LoginScreen = () => {
   const [otp, setOtp] = useState("");
 
   const handleVerifyOtp = () => {
-    navigate("/");
+    if (selectedRole === "doctor") {
+      navigate("/doctor");
+    } else {
+      navigate("/");
+    }
   };
 
   return (
